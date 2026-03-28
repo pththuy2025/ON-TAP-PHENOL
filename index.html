@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nông Trại Tri Thức - Phenol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    
+    <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+      chtml: { scale: 1.15 }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to bottom, #a1ebff 0%, #d4f4ff 50%, #86d57a 50%, #5bbf48 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .farm-font { font-family: 'Fredoka', sans-serif; }
+        
+        /* Bảng gỗ */
+        .wood-board {
+            background: #8b5a2b;
+            border: 6px solid #5c3a21;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.5);
+            color: #fff;
+            position: relative;
+        }
+        .wood-board::before {
+            content: '';
+            position: absolute; top: -15px; left: 20px; width: 10px; height: 30px; background: #c0c0c0; border-radius: 5px; box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .wood-board::after {
+            content: '';
+            position: absolute; top: -15px; right: 20px; width: 10px; height: 30px; background: #c0c0c0; border-radius: 5px; box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Nút bấm đám mây/bọt biển */
+        .btn-farm {
+            background: #fff;
+            border: 4px solid #a1ebff;
+            border-radius: 24px;
+            color: #333;
+            box-shadow: 0 8px 0 #7dd3f7;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-farm:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #7dd3f7; border-color: #61cbf5; }
+        .btn-farm:active { transform: translateY(5px); box-shadow: 0 3px 0 #7dd3f7; }
+        
+        /* Modal Giải Thích */
+        .paper-bg {
+            background: #fdf6e3;
+            border: 4px dashed #d4b572;
+            border-radius: 20px;
+            color: #5c4033;
+        }
+
+        /* Hiệu ứng thu hoạch */
+        @keyframes dropIn {
+            0% { transform: translateY(-100px) scale(0.5) rotate(-20deg); opacity: 0; }
+            50% { transform: translateY(20px) scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+        }
+        .harvest-item { animation: dropIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; font-size: 3rem; margin: -5px; filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.3)); }
+        
+        .math-display { font-size: 1.25em !important; line-height: 1.5; }
+    </style>
+</head>
+<body class="flex flex-col relative">
+
+    <script>
+        // =========================================================================
+        // ⬇️ NGÂN HÀNG CÂU HỎI TỪ BÀI 21: PHENOL (ĐÃ ẨN SỐ THỨ TỰ) ⬇️
+        // =========================================================================
+        const TEN_BAI_HOC = "THU HOẠCH BÀI 21: PHENOL";
+        const BODE_CAU_HOI = [
+            // TRẮC NGHIỆM ĐA LỰA CHỌN
+            { q: "Phenol là những hợp chất hữu cơ trong phân tử có nhóm -OH", options: ["liên kết trực tiếp với nguyên tử carbon của vòng benzene.", "liên kết trực tiếp với nguyên tử carbon bậc III.", "liên kết trực tiếp với nguyên tử carbon bậc II.", "liên kết trực tiếp với nguyên tử carbon bậc I."], correct: 0, explain: "Theo định nghĩa chuẩn, nhóm -OH phải liên kết <b>trực tiếp</b> với vòng benzene mới được phân loại là họ phenol." },
+            { q: "Hợp chất thơm nào sau đây không thuộc họ phenol?", options: ["$C_6H_5OH$.", "$C_6H_5CH_2OH$.", "$C_6H_4(OH)_2$.", "$CH_3C_6H_4OH$."], correct: 1, explain: "Ở chất $C_6H_5CH_2OH$ (benzyl alcohol), nhóm -OH gắn vào nhánh carbon no, do đó nó thuộc loại <b>alcohol thơm</b> chứ không phải phenol." },
+            { q: "Hợp chất $C_6H_5OH$ ($C_6H_5-$ là vòng thơm) có tên gọi là", options: ["benzene.", "ethyl alcohol.", "benzyl alcohol.", "phenol."], correct: 3, explain: "$C_6H_5OH$ là đại diện đơn giản nhất của họ phenol và tên gọi thông thường của nó cũng chính là <b>phenol</b>." },
+            { q: "Chọn phát biểu không đúng?", options: ["Phenol có tính acid nhưng yếu hơn carbonic acid.", "Phenol cho phản ứng cộng dễ dàng với bromine tạo kết tủa trắng 2,4,6-tribromophenol.", "Do nhân benzene hút điện tử khiến -OH của phenol có tính acid.", "Dung dịch phenol không làm đổi màu quỳ tím vì tính acid của phenol rất yếu."], correct: 1, explain: "Phản ứng của phenol với nước bromine là phản ứng <b>THẾ</b> nguyên tử H trên vòng benzene, tuyệt đối không phải phản ứng cộng." },
+            { q: "Phát biểu không đúng khi nói về tính chất vật lí của phenol là", options: ["Phenol ít tan trong nước ở điều kiện thường.", "Tan tốt trong dung môi hữu cơ.", "Độc, có thể gây bỏng khi tiếp xúc với da.", "Ở nhiệt độ cao, phenol không tan trong nước."], correct: 3, explain: "Phenol sẽ <b>tan vô hạn</b> trong nước khi được đun nóng trên $66^oC$. Phát biểu 'không tan ở nhiệt độ cao' là sai." },
+            { q: "Ở điều kiện thường, phenol là", options: ["chất lỏng sánh, màu nâu.", "chất khí màu vàng nhạt.", "chất rắn không màu.", "huyền phù."], correct: 2, explain: "Ở điều kiện chuẩn, phenol là <b>chất rắn, dạng tinh thể không màu</b>." },
+            { q: "Phenol không thể phản ứng được với", options: ["phi kim ($Br_2$, $Cl_2$).", "kim loại kiềm.", "dung dịch base.", "muối sodium hydrogencarbonate ($NaHCO_3$)."], correct: 3, explain: "Tính acid của phenol yếu hơn nấc 1 của acid carbonic ($H_2CO_3$) nên <b>không thể</b> phản ứng với muối $NaHCO_3$." },
+            { q: "Dãy gồm với các chất đều tác dụng với phenol là", options: ["dung dịch NaCl, dung dịch NaOH, kim loại Na.", "ethyl alcohol, dung dịch bromine, kim loại Na.", "dung dịch bromine, kim loại Na, dung dịch NaOH.", "dung dịch NaOH, khí methane, ethyl alcohol."], correct: 2, explain: "Phenol phản ứng với <b>dung dịch bromine</b> (phản ứng thế), <b>Na</b> (kim loại kiềm) và <b>dung dịch NaOH</b> (thể hiện tính acid)." },
+            { q: "Nhỏ từ từ từng giọt bromine vào ống nghiệm chứa dung dịch phenol hiện tượng quan sát được là", options: ["nước bromine bị mất màu.", "xuất hiện kết tủa trắng.", "xuất hiện kết tủa trắng sau tan dần.", "xuất hiện kết tủa trắng và nước bromine bị mất màu."], correct: 3, explain: "Phản ứng tạo ra kết tủa 2,4,6-tribromophenol <b>màu trắng</b>, đồng thời làm tiêu hao bromine khiến dung dịch <b>mất màu</b>." },
+            { q: "Trong công nghiệp, phenol được tổng hợp từ?", options: ["Acetone.", "Ethyl alcohol.", "Benzene.", "Cumene."], correct: 3, explain: "Phương pháp hiện đại để sản xuất phenol trong công nghiệp là <b>oxi hóa cumene</b> (isopropylbenzene)." },
+            { q: "Cả phenol và ethyl alcohol đều phản ứng được với", options: ["Na.", "NaOH.", "$Br_2$.", "$NaHCO_3$."], correct: 0, explain: "Cả hai đều chứa nguyên tử hydrogen linh động trong nhóm -OH, nên đều phản ứng với <b>kim loại kiềm (như Na)</b> giải phóng khí $H_2$." },
+            { q: "Ảnh hưởng của nhóm -OH đến gốc $C_6H_5-$ trong phân tử phenol thể hiện qua phản ứng giữa phenol với", options: ["dung dịch NaOH.", "Na kim loại.", "nước $Br_2$.", "$H_2$ (Ni, nung nóng)."], correct: 2, explain: "Nhóm -OH làm tăng mật độ electron ở các vị trí ortho và para, giúp vòng benzene <b>dễ tham gia phản ứng thế với nước $Br_2$</b>." },
+            { q: "Để phân biệt ba dung dịch ethanol, glycerol và dung dịch phenol, ta lần lượt dùng các hóa chất sau đây", options: ["Na, dung dịch $Br_2$.", "NaOH, Na.", "dung dịch $Br_2$, $Cu(OH)_2$.", "dung dịch $Br_2$, Na."], correct: 2, explain: "Dùng <b>nước $Br_2$</b> nhận biết phenol (tạo kết tủa trắng). Dùng <b>$Cu(OH)_2$</b> nhận biết glycerol (tạo dung dịch xanh lam thẫm)." },
+            { q: "Khi nghiên cứu về phenol người ta có nhận xét sau. Nhận xét đúng là", options: ["phenol là một acid mạnh, làm đổi màu quỳ tím.", "phenol thể hiện tính acid yếu, dung dịch phenol không làm đổi màu quỳ tím.", "phenol là một acid yếu, làm đổi màu quỳ tím.", "phenol là một acid trung bình."], correct: 1, explain: "Phenol có tính acid nhưng rất yếu, <b>hoàn toàn không đủ khả năng</b> làm đổi màu giấy quỳ tím." },
+            { q: "Phenol là hợp chất hữu cơ có tính", options: ["acid yếu.", "base yếu.", "acid mạnh.", "base mạnh."], correct: 0, explain: "Phenol phân li một phần rất nhỏ trong nước tạo ra ion $H^+$, nên nó là một <b>acid yếu</b>." },
+            { q: "Phản ứng với chất/dung dịch nào sau đây của phenol chứng minh phenol có tính acid?", options: ["Na.", "Dung dịch NaOH.", "Dung dịch bromine.", "$HNO_3$ đặc/ $H_2SO_4$ đặc."], correct: 1, explain: "Phản ứng trung hòa với base mạnh như <b>NaOH</b> là minh chứng trực tiếp nhất cho tính acid." },
+            { q: "Nguyên nhân phản ứng thế bromine vào vòng thơm của phenol xảy ra dễ dàng hơn so với benzene là do", options: ["phenol tan một phần trong nước.", "phenol có tính acid yếu.", "ảnh hưởng của nhóm -OH đến vòng benzene trong phân tử phenol.", "ảnh hưởng của vòng benzene đến nhóm -OH trong phân tử phenol."], correct: 2, explain: "Nhóm -OH đóng vai trò <b>hoạt hóa vòng benzene</b>, khiến các phản ứng thế electrophile xảy ra cực kỳ dễ dàng." },
+            { q: "Chất nào sau đây tạo kết tủa với dung dịch brom?", options: ["Phenol.", "Ethylen.", "Benzene.", "Acethylen."], correct: 0, explain: "<b>Phenol</b> phản ứng với dung dịch bromine ở điều kiện thường tạo kết tủa trắng." },
+
+            // TRẮC NGHIỆM ĐÚNG/SAI
+            { q: "Phenol là hợp chất hữu cơ trong phân tử có vòng benzene và nhóm -OH.", options: ["Đúng", "Sai"], correct: 1, explain: "<b>SAI.</b> Định nghĩa này chưa đủ chặt chẽ. Nhóm -OH bắt buộc phải liên kết <b>trực tiếp</b> với vòng benzene." },
+            { q: "Do có nhóm –OH nên phenol tan vô hạn trong nước ở điều kiện thường tương tự ethanol.", options: ["Đúng", "Sai"], correct: 1, explain: "<b>SAI.</b> Gốc phenyl ($C_6H_5-$) lớn và kị nước, nên ở điều kiện thường phenol chỉ tan một phần." },
+            { q: "Dung dịch phenol không làm đổi màu giấy quỳ tím, do đó phenol có tính acid yếu.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Tính acid của phenol rất yếu nên không đủ làm quỳ tím hóa đỏ." },
+            { q: "Phenol phản ứng được với dung dịch NaOH.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Phenol thể hiện tính acid nên dễ dàng tham gia phản ứng với base mạnh như NaOH." },
+            { q: "Phenol tan một phần trong nước ở điều kiện thường.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Ở nhiệt độ phòng, độ tan của phenol trong nước tương đối hạn chế." },
+            { q: "Phenol tan vô hạn trong nước ở điều kiện thường.", options: ["Đúng", "Sai"], correct: 1, explain: "<b>SAI.</b> Phenol chỉ tan vô hạn khi được đun nóng trên $66^oC$." },
+            { q: "Phenol tan tốt trong nước khi đun nóng.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Nhiệt độ càng cao, độ tan của phenol càng tăng mạnh." },
+            { q: "Phenol có tính độc và có thể gây bỏng khi tiếp xúc với da nên cần phải cẩn thận khi sử dụng.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Phenol là hóa chất ăn mòn, dễ thẩm thấu qua da gây bỏng nặng." },
+            { q: "Phenol có nhiệt độ sôi cao hơn ethanol.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Phân tử khối lớn hơn và liên kết hydrogen giữa các phân tử phenol bền vững hơn." },
+            { q: "Phenol không tác dụng được với dung dịch NaOH.", options: ["Đúng", "Sai"], correct: 1, explain: "<b>SAI.</b> Phenol tác dụng rất tốt với dung dịch NaOH tạo thành muối sodium phenolate." },
+            { q: "Phenol phản ứng được với dung dịch $Na_2CO_3$.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Phản ứng tạo ra muối sodium phenolate và $NaHCO_3$." },
+            { q: "Phản ứng thế vào vòng thơm của phenol dễ hơn thế vào vòng benzene.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Nhóm -OH hoạt hóa vòng benzene cực kỳ mạnh mẽ." },
+            { q: "Alcohol và phenol đều tham gia phản ứng với Na.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Cả hai đều có nhóm -OH chứa nguyên tử hydrogen linh động." },
+            { q: "Cho phenol phản ứng với dung dịch NaOH, sau đó nhỏ vài giọt HCl vào dung dịch thì lại thu được phenol.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Acid mạnh (HCl) sẽ đẩy acid yếu (phenol) ra khỏi muối, làm dung dịch vẩn đục." },
+            { q: "Alcohol đa chức có nhóm –OH liền kề phản ứng được với $Cu(OH)_2$ còn alcohol đơn chức thì không phản ứng.", options: ["Đúng", "Sai"], correct: 0, explain: "<b>ĐÚNG.</b> Đây là phản ứng đặc trưng để nhận biết alcohol có nhiều nhóm -OH liền kề." },
+            { q: "Phenol là acid tác dụng được Na, NaOH và làm quỳ tím hoá đỏ.", options: ["Đúng", "Sai"], correct: 1, explain: "<b>SAI.</b> Phenol không thể làm quỳ tím hóa đỏ do tính acid quá yếu." }
+        ];
+    </script>
+
+    <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-blue-300 to-green-300">
+        <div class="bg-white/90 backdrop-blur-md p-8 rounded-[40px] shadow-2xl text-center max-w-md w-full border-8 border-green-500">
+            <div class="text-8xl mb-4 animate-bounce">👩‍🌾</div>
+            <h1 class="farm-font text-5xl text-green-600 mb-2 leading-tight">NÔNG TRẠI<br>TRI THỨC</h1>
+            <p class="text-gray-600 font-bold mb-6 text-xl" id="title-display">Chủ đề: Phenol</p>
+            <button onclick="startGame()" class="w-full bg-green-500 hover:bg-green-400 text-white font-black py-4 rounded-3xl text-3xl shadow-[0_8px_0_#166534] active:translate-y-2 active:shadow-[0_0px_0_#166534] transition-all farm-font tracking-wide">
+                THU HOẠCH NGAY!
+            </button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden flex-1 flex flex-col w-full max-w-4xl mx-auto p-4 relative z-10">
+        <div class="flex justify-between items-center bg-white/40 p-3 rounded-2xl mb-4 shadow-sm border-2 border-white/50">
+            <div class="flex items-center gap-3">
+                <div class="text-4xl bg-white p-2 rounded-xl shadow-inner border border-gray-200">🧺</div>
+                <div class="text-2xl font-bold text-green-800 farm-font">
+                    Nông sản: <span id="score-text" class="text-3xl text-orange-500">0</span>
+                </div>
+            </div>
+            <div class="text-xl font-bold text-blue-800 farm-font bg-blue-100 px-4 py-2 rounded-xl border-2 border-blue-300">
+                Câu: <span id="q-current">1</span>/<span id="q-total">10</span>
+            </div>
+        </div>
+
+        <div id="harvest-basket" class="flex flex-wrap gap-2 mb-4 min-h-[60px] p-2 bg-yellow-900/10 rounded-2xl border-2 border-dashed border-yellow-900/30"></div>
+
+        <div class="wood-board p-6 mb-6">
+            <h2 id="question-text" class="text-xl md:text-2xl font-bold text-center math-display">Đang tải hạt giống...</h2>
+        </div>
+
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8 flex-1"></div>
+    </div>
+
+    <div id="explain-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="paper-bg p-8 max-w-2xl w-full shadow-2xl relative text-center">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-4xl">📌</div>
+            <div id="explain-emoji" class="text-7xl mb-2"></div>
+            <h3 id="explain-title" class="farm-font text-4xl mb-4 font-bold tracking-wide"></h3>
+            <div class="bg-white/60 p-5 rounded-2xl border border-yellow-700/30 text-left text-lg font-semibold mb-6 shadow-inner math-display leading-relaxed">
+                <span class="text-orange-600 font-bold">📖 Nông dân cần biết:</span><br>
+                <span id="explain-text" class="text-gray-800"></span>
+            </div>
+            <button onclick="nextQuestion()" class="bg-orange-500 hover:bg-orange-400 text-white farm-font font-bold py-3 px-10 rounded-2xl text-2xl shadow-[0_6px_0_#9a3412] active:translate-y-2 active:shadow-[0_0px_0_#9a3412] transition-all">
+                TIẾP TỤC LÀM VƯỜN 🚜
+            </button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden fixed inset-0 z-50 bg-gradient-to-t from-yellow-300 to-orange-300 flex flex-col items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-[40px] shadow-2xl text-center max-w-md w-full border-8 border-orange-500">
+            <div class="text-8xl mb-4">🌻</div>
+            <h1 class="farm-font text-5xl text-orange-600 mb-4">VỤ MÙA BỘI THU!</h1>
+            <p id="result-desc" class="text-2xl text-gray-700 mb-6 font-bold"></p>
+            <button onclick="location.reload()" class="w-full bg-blue-500 hover:bg-blue-400 text-white font-black py-4 rounded-3xl text-2xl shadow-[0_8px_0_#1e3a8a] active:translate-y-2 active:shadow-[0_0px_0_#1e3a8a] transition-all farm-font">
+                CHƠI LẠI TỪ ĐẦU
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('title-display').innerText = TEN_BAI_HOC;
+        const CROP_ICONS = ['🍎', '🍐', '🍊', '🍋', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑', '🥭', '🍍', '🍅', '🌽', '🥕'];
+        const BAD_ICONS = ['🥔', '🥀', '🐛'];
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        let currentQIdx = 0;
+        let score = 0;
+
+        function startGame() {
+            shuffle(BODE_CAU_HOI);
+            BODE_CAU_HOI.forEach(q => {
+                if(q.options.length > 2) {
+                    const correctText = q.options[q.correct];
+                    shuffle(q.options);
+                    q.correct = q.options.indexOf(correctText);
+                }
+            });
+
+            document.getElementById('q-total').innerText = BODE_CAU_HOI.length;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQIdx >= BODE_CAU_HOI.length) {
+                endGame();
+                return;
+            }
+
+            const q = BODE_CAU_HOI[currentQIdx];
+            document.getElementById('q-current').innerText = currentQIdx + 1;
+            document.getElementById('question-text').innerHTML = q.q;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            if(q.options.length === 2) {
+                container.className = "grid grid-cols-1 md:grid-cols-2 gap-4 items-center max-w-2xl mx-auto w-full pb-8";
+            } else {
+                container.className = "grid grid-cols-1 md:grid-cols-2 gap-4 pb-8 flex-1";
+            }
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "btn-farm flex items-center p-4 text-left group";
+                btn.innerHTML = `
+                    <div class="bg-blue-100 text-blue-600 farm-font font-black text-2xl w-14 h-14 rounded-full flex items-center justify-center shrink-0 mr-4 border-2 border-blue-300 group-hover:bg-blue-500 group-hover:text-white transition-colors">${letters[idx]}</div>
+                    <div class="text-gray-800 text-lg font-bold math-display flex-1">${opt}</div>
+                `;
+                btn.onclick = () => checkAnswer(idx);
+                container.appendChild(btn);
+            });
+
+            if (window.MathJax) MathJax.typesetPromise([document.getElementById('game-screen')]).catch(()=>{});
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1600, ctx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start(); osc.stop(ctx.currentTime + 0.15);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start(); osc.stop(ctx.currentTime + 0.3);
+                }
+            } catch(e) {}
+        }
+
+        function checkAnswer(selectedIdx) {
+            document.querySelectorAll('.btn-farm').forEach(b => b.disabled = true);
+            const q = BODE_CAU_HOI[currentQIdx];
+            const isCorrect = selectedIdx === q.correct;
+            
+            const modal = document.getElementById('explain-modal');
+            const title = document.getElementById('explain-title');
+            const emoji = document.getElementById('explain-emoji');
+            const basket = document.getElementById('harvest-basket');
+
+            const itemSpan = document.createElement('span');
+            itemSpan.className = 'harvest-item';
+            
+            if (isCorrect) {
+                score++;
+                playSound('correct');
+                document.getElementById('score-text').innerText = score;
+                title.innerText = "CHÍNH XÁC!";
+                title.className = "farm-font text-4xl mb-4 font-bold tracking-wide text-green-600";
+                emoji.innerText = "🎉";
+                itemSpan.innerText = CROP_ICONS[Math.floor(Math.random() * CROP_ICONS.length)];
+                basket.appendChild(itemSpan);
+            } else {
+                playSound('wrong');
+                title.innerText = "SAI RỒI CẬU ƠI!";
+                title.className = "farm-font text-4xl mb-4 font-bold tracking-wide text-red-600";
+                emoji.innerText = "😅";
+                itemSpan.innerText = BAD_ICONS[Math.floor(Math.random() * BAD_ICONS.length)];
+                basket.appendChild(itemSpan);
+            }
+
+            document.getElementById('explain-text').innerHTML = q.explain;
+            if (window.MathJax) MathJax.typesetPromise([document.getElementById('explain-text')]).catch(()=>{});
+            
+            modal.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            document.getElementById('explain-modal').classList.add('hidden');
+            currentQIdx++;
+            loadQuestion();
+        }
+
+        function endGame() {
+            document.getElementById('game-screen').classList.add('hidden');
+            const resultScreen = document.getElementById('result-screen');
+            const desc = document.getElementById('result-desc');
+
+            const percent = Math.round((score / BODE_CAU_HOI.length) * 100);
+            if (percent === 100) {
+                desc.innerText = `Nông dân xuất sắc!\nThu hoạch trọn vẹn ${score}/${BODE_CAU_HOI.length} nông sản.`;
+            } else if (percent >= 50) {
+                desc.innerText = `Làm tốt lắm!\nEm thu được ${score}/${BODE_CAU_HOI.length} nông sản tươi ngon.`;
+            } else {
+                desc.innerText = `Chỉ được ${score}/${BODE_CAU_HOI.length} nông sản.\nCần ôn tập và chăm bón kỹ hơn nhé!`;
+            }
+
+            resultScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
